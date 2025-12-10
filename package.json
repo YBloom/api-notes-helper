@@ -1,0 +1,94 @@
+{
+  "name": "api-notes-helper",
+  "displayName": "API Notes Helper",
+  "description": "Quickly create API folder structures with curl.txt, response.json, and info.md templates",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/api-notes-helper"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/api-notes-helper/issues"
+  },
+  "homepage": "https://github.com/your-username/api-notes-helper#readme",
+  "keywords": [
+    "api",
+    "documentation",
+    "notes",
+    "curl",
+    "template",
+    "folder",
+    "scaffold",
+    "generator"
+  ],
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "apiNotes.createApiFolder",
+        "title": "API: Create API Folder",
+        "category": "API Notes"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "apiNotes.createApiFolder",
+          "when": "explorerResourceIsFolder || !explorerResourceIsFolder",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "API Notes Helper",
+      "properties": {
+        "apiNotesHelper.enableTemplates": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable template content for default files (curl.txt, response.json, info.md)"
+        },
+        "apiNotesHelper.files": {
+          "type": "array",
+          "default": [
+            "curl.txt",
+            "response.json",
+            "info.md"
+          ],
+          "description": "List of files to create in the API folder. Custom files (not in default list) will be created empty.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2"
+  }
+}
